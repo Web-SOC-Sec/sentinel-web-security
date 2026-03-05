@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Security Headers (OWASP & NIST Best Practices for Static Sites) -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <!-- Note: A strict CSP is included here for best practices -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; font-src https://fonts.gstatic.com;">
+    
+    <title>Sentinel Web Security | Web Audit & SOC Setup</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons for professional iconography -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            900: '#0B1120',
+                            800: '#111827',
+                            700: '#1F2937',
+                            blue: '#3B82F6',
+                            blueHover: '#2563EB',
+                            accent: '#38BDF8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B1120;
+            color: #F9FAFB;
+        }
+        .glass-panel {
+            background: rgba(31, 41, 55, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(55, 65, 81, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyber-blue selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-panel border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i class="ph-fill ph-shield-check text-cyber-blue text-3xl"></i>
+                    <span class="font-bold text-xl tracking-tight">Sentinel<span class="text-cyber-blue">WebSec</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#services" class="hover:text-cyber-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">Services</a>
+                        <a href="#pricing" class="hover:text-cyber-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">Pricing</a>
+                        <a href="#soc" class="hover:text-cyber-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">SOC Monitoring</a>
+                        <a href="#contact" class="bg-cyber-blue hover:bg-cyber-blueHover text-white px-4 py-2 rounded-md text-sm font-medium transition-colors shadow-lg shadow-blue-500/20">Request Audit</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col items-center text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-900/30 text-cyber-accent text-sm font-medium mb-8 border border-blue-800/50">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-accent opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-cyber-accent"></span>
+            </span>
+            Accepting New Clients
+        </div>
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6">
+            Secure Your Small Business <br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-blue to-cyan-400">Before Attackers Do.</span>
+        </h1>
+        <p class="mt-4 max-w-2xl text-xl text-gray-400 mb-10">
+            Professional, zero-downtime vulnerability assessments and continuous security monitoring tailored specifically for small businesses.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#contact" class="flex items-center justify-center gap-2 bg-cyber-blue hover:bg-cyber-blueHover text-white px-8 py-3 rounded-lg font-semibold transition-all shadow-lg shadow-blue-500/30">
+                <i class="ph ph-envelope-simple text-xl"></i>
+                Contact for Assessment
+            </a>
+            <a href="Sample_Security_Audit_Report.pdf" download class="flex items-center justify-center gap-2 bg-cyber-700 hover:bg-gray-700 text-white border border-gray-600 px-8 py-3 rounded-lg font-semibold transition-all">
+                <i class="ph ph-download-simple text-xl"></i>
+                Download Sample Report
+            </a>
+        </div>
+    </section>
+
+    <!-- Services & Tools Section -->
+    <section id="services" class="py-16 bg-cyber-800 border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">The Assessment Methodology</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">I utilize an industry-standard, completely safe passive scanning approach that won't disrupt your website's availability.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12 items-stretch">
+                <div class="glass-panel p-6 rounded-xl flex flex-col h-full">
+                    <div class="w-12 h-12 bg-blue-900/50 rounded-lg flex items-center justify-center mb-4 text-cyber-accent text-2xl">
+                        <i class="ph ph-magnifying-glass"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">1. Reconnaissance</h3>
+                    <p class="text-gray-400 text-sm flex-grow">Identifying exposed admin panels, open ports, and tech stack misconfigurations.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl border-t-2 border-t-cyber-blue flex flex-col h-full">
+                    <div class="w-12 h-12 bg-blue-900/50 rounded-lg flex items-center justify-center mb-4 text-cyber-accent text-2xl">
+                        <i class="ph ph-bug"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">2. Vulnerability Mapping</h3>
+                    <p class="text-gray-400 text-sm flex-grow">Checking SSL health, security headers, and software version vulnerabilities.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl flex flex-col h-full">
+                    <div class="w-12 h-12 bg-blue-900/50 rounded-lg flex items-center justify-center mb-4 text-cyber-accent text-2xl">
+                        <i class="ph ph-file-pdf"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">3. Actionable Reporting</h3>
+                    <p class="text-gray-400 text-sm flex-grow">A plain-English executive summary with technical remediation steps for your developer.</p>
+                </div>
+            </div>
+
+            <!-- Tool Stack -->
+            <div class="text-center">
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-6">Powered by Industry-Standard Tools</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="px-4 py-2 bg-cyber-900 border border-gray-700 rounded-full text-sm text-gray-300 flex items-center gap-2"><i class="ph-fill ph-terminal-window text-gray-500"></i> Nmap</span>
+                    <span class="px-4 py-2 bg-cyber-900 border border-gray-700 rounded-full text-sm text-gray-300 flex items-center gap-2"><i class="ph-fill ph-terminal-window text-gray-500"></i> Nikto</span>
+                    <span class="px-4 py-2 bg-cyber-900 border border-gray-700 rounded-full text-sm text-gray-300 flex items-center gap-2"><i class="ph-fill ph-globe text-gray-500"></i> WhatWeb</span>
+                    <span class="px-4 py-2 bg-cyber-900 border border-gray-700 rounded-full text-sm text-gray-300 flex items-center gap-2"><i class="ph-fill ph-shield-warning text-gray-500"></i> OWASP ZAP</span>
+                    <span class="px-4 py-2 bg-cyber-900 border border-gray-700 rounded-full text-sm text-gray-300 flex items-center gap-2"><i class="ph-fill ph-lock-key text-gray-500"></i> SSL Labs</span>
+                    <span class="px-4 py-2 bg-cyber-900 border border-gray-700 rounded-full text-sm text-gray-300 flex items-center gap-2"><i class="ph-fill ph-browser text-gray-500"></i> SecurityHeaders</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4">Transparent Pricing</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">No hidden fees. Just professional security assessments designed for small business budgets.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
+            <!-- Tier 1 -->
+            <div class="glass-panel p-8 rounded-2xl flex flex-col h-full">
+                <h3 class="text-2xl font-bold mb-2">Initial Deep-Dive Audit</h3>
+                <p class="text-gray-400 text-sm mb-6">Perfect for establishing a baseline of your website's current security posture.</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-extrabold">₹1,500</span>
+                    <span class="text-xl text-gray-500 font-medium"> - ₹5,000</span>
+                    <p class="text-xs text-gray-500 mt-1">*Based on website size and complexity</p>
+                </div>
+                <ul class="space-y-4 mb-8 flex-grow text-gray-300">
+                    <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cyber-blue mt-1"></i> Full passive vulnerability scan</li>
+                    <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cyber-blue mt-1"></i> Open port & exposed admin discovery</li>
+                    <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cyber-blue mt-1"></i> Detailed PDF Report with fixes</li>
+                    <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cyber-blue mt-1"></i> 30-minute consultation (via email/phone)</li>
+                </ul>
+                <a href="#contact" class="w-full text-center bg-cyber-700 hover:bg-gray-600 text-white py-3 rounded-lg font-semibold transition-colors mt-auto">Request Initial Audit</a>
+            </div>
+
+            <!-- Tier 2 -->
+            <div class="glass-panel p-8 rounded-2xl flex flex-col h-full border-2 border-cyber-blue relative shadow-2xl shadow-blue-900/20">
+                <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-cyber-blue text-white px-4 py-1 rounded-full text-sm font-bold tracking-wide">
+                    RECOMMENDED
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Weekly Security Retainer</h3>
+                <p class="text-gray-400 text-sm mb-6">Continuous protection. We catch misconfigurations before they become breaches.</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-extrabold">₹2,500</span>
+                    <span class="text-lg text-gray-400 font-medium">/month</span>
+                </div>
+                <ul class="space-y-4 mb-8 flex-grow text-gray-300">
+                    <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cyber-accent mt-1"></i> Everything in the Initial Audit</li>
+                    <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cyber-accent mt-1"></i> 4 Automated Scans per month (Weekly)</li>
+                    <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cyber-accent mt-1"></i> Uptime monitoring & SSL tracking</li>
+                    <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cyber-accent mt-1"></i> End-of-month Executive Health Summary</li>
+                </ul>
+                <a href="#contact" class="w-full text-center bg-cyber-blue hover:bg-cyber-blueHover text-white py-3 rounded-lg font-semibold transition-colors shadow-lg shadow-blue-500/20 mt-auto">Start Monthly Protection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOC Monitoring (Coming Soon) -->
+    <section id="soc" class="py-16 bg-gradient-to-b from-cyber-900 to-cyber-800 border-t border-gray-800 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <span class="inline-block bg-blue-900/50 text-cyber-accent px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-4 border border-blue-500/30">
+                Q3 2026 Roadmap
+            </span>
+            <h2 class="text-3xl font-bold mb-4 text-white"><i class="ph-fill ph-activity text-cyber-blue mr-2"></i> SOC Monitoring Setup</h2>
+            <p class="text-gray-400 mb-8">
+                Moving beyond weekly scans, I am building infrastructure to offer full Security Operations Center (SOC) monitoring integration. This will include live log ingestion, advanced uptime tracking, and real-time alert dashboards specifically tailored for small to medium business web infrastructure.
+            </p>
+            <div class="glass-panel inline-flex items-center gap-4 px-6 py-4 rounded-lg text-sm text-gray-300">
+                <i class="ph ph-bell-ringing text-2xl text-cyber-accent"></i>
+                <span class="text-left">Ask about beta access for SOC monitoring when you book your initial audit.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <section id="contact" class="py-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="bg-cyber-800 p-8 rounded-2xl border border-gray-700 shadow-xl">
+            <h2 class="text-2xl font-bold mb-2">Ready to Secure Your Site?</h2>
+            <p class="text-gray-400 mb-8 text-sm">
+                All engagements require written authorization and a signed Rules of Engagement agreement prior to any scanning to ensure strict ethical compliance.
+            </p>
+            
+            <a href="mailto:jestinwebaudit@outlook.in" class="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-gray-100 hover:bg-white text-gray-900 px-8 py-4 rounded-xl font-bold text-lg transition-colors mb-6">
+                <i class="ph-fill ph-envelope-simple text-2xl text-cyber-blue"></i>
+                jestinwebaudit@outlook.in
+            </a>
+            
+            <div class="bg-cyber-900/50 rounded-lg p-4 flex items-start gap-3 text-left">
+                <i class="ph-fill ph-info border-gray-500 text-gray-400 text-xl flex-shrink-0 mt-0.5"></i>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    <strong>Security Notice:</strong> Direct phone consultation numbers are provided strictly upon review of the initial service request email. This is an intentional security measure to maintain vetted communication and prevent automated spam. Built in accordance with NIST & PCI-DSS principles.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-cyber-900 py-8 border-t border-gray-800 text-center">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-gray-500 text-sm">
+                &copy; 2026 Sentinel Web Security (by Jestin Samuel). All rights reserved.
+            </p>
+            <div class="flex gap-4 text-gray-500">
+                <span class="flex items-center gap-1 text-xs"><i class="ph-fill ph-shield-check"></i> OWASP Top 10 Aligned</span>
+                <span class="flex items-center gap-1 text-xs"><i class="ph-fill ph-lock-key"></i> NIST Compliant Practices</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
